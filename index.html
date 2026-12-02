@@ -15,26 +15,146 @@
              arjs
              vr-mode-ui="enabled: false">
 
-      <!-- eyes/sun cover marker -->
-      <a-marker type="pattern"
-                url="assets/front.patt">
+      <!-- front cover -->
+    <a-marker type="pattern" url="assets/front.patt">
+      <a-image
+        src="assets/front-text.png"
+        position="0 0 -0.7"
+        rotation="-90 0 0"
+        width="1"
+        height="0.25"
+        material="transparent: true; alphaTest: 0.05; side: double">
+      </a-image>
+    </a-marker>
 
-        <!-- Bleeding Pen title beside the printed icon -->
-        <a-image
-          src="assets/front-text.png"
-          position="1.4 0.03 0"
-          rotation="-90 0 0"
-          width="1.4"
-          height="0.35"
-          material="transparent: true; alphaTest: 0.05; side: double">
-        </a-image>
+    <!-- page 1!! -->
+    <a-marker type="pattern" url="assets/page1.patt">
+      <a-image
+        src="assets/page1-text.png"
+        position="1.15 0.03 0.2"
+        rotation="-90 0 0"
+        width="1.2"
+        height="0.6"
+        material="transparent: true; side: double">
+      </a-image>
+    </a-marker>
 
 
-      </a-marker>
+    <!-- page 4 - obelisk one -->
+    <a-marker type="pattern" url="assets/page4.patt">
+      <a-entity
+        gltf-model="url(assets/obelisk.glb)"
+        position="-1.3 0.2 0.7"
+        rotation="-90 0 0"
+        scale="30 30 30">
+      </a-entity>
+    </a-marker>
 
-      <a-entity camera></a-entity>
 
-    </a-scene>
+    <!-- page 5 -->
+    <a-marker id="nibMarker" type="pattern"
+              url="assets/page5.patt" emitevents="true">
+
+      <a-image
+        id="line1"
+        src="assets/line1.png"
+        position="0.95 0.03 -0.08"
+        rotation="-90 0 0"
+        width="0.5"
+        height="0.12"
+        material="transparent: true; opacity: 0; side: double"
+        animation__fade="
+          property: material.opacity;
+          from: 0;
+          to: 1;
+          dur: 700;
+          delay: 200;
+          startEvents: reveal">
+      </a-image>
+
+      <a-image
+        id="line2"
+        src="assets/line2.png"
+        position="1.6 0.03 0.08"
+        rotation="-90 0 0"
+        width="0.9"
+        height="0.2"
+        material="transparent: true; opacity: 0; side: double"
+        animation__move="
+          property: position;
+          from: 1.6 0.03 0.08;
+          to: 1.2 0.03 0.08;
+          dur: 1200;
+          delay: 1100;
+          easing: easeOutCubic;
+          startEvents: reveal"
+        animation__fade="
+          property: material.opacity;
+          from: 0;
+          to: 1;
+          dur: 700;
+          delay: 1100;
+          startEvents: reveal">
+      </a-image>
+    </a-marker>
+
+
+    <!-- back cover -->
+    <a-marker id="backMarker" type="pattern"
+              url="assets/back.patt" emitevents="true">
+
+      <a-image
+        id="backText"
+        src="assets/back-text.png"
+        position="0 0.03 -0.7"
+        rotation="-90 0 0"
+        width="0.9"
+        height="0.13"
+        scale="0.55 0.55 0.55"
+        material="transparent: true; opacity: 0; side: double"
+        animation__grow="
+          property: scale;
+          from: 0.55 0.55 0.55;
+          to: 1 1 1;
+          dur: 1400;
+          easing: easeOutCubic;
+          startEvents: backReveal"
+        animation__fade="
+          property: material.opacity;
+          from: 0;
+          to: 1;
+          dur: 1100;
+          startEvents: backReveal">
+      </a-image>
+
+    </a-marker>
+
+
+    <!-- lights -->
+    <a-entity light="type: ambient; color: #FFFFFF; intensity: 5.5"></a-entity>
+    <a-entity light="type: directional; color: #FFFFFF; intensity: 5"
+              position="-1 3 2"></a-entity>
+
+    <a-entity camera></a-entity>
+
+  </a-scene>
+
+
+  <script>
+    // marker event listeners -->
+    //  when the markers are found, trigger the animations
+    const nibMarker = document.querySelector("#nibMarker");
+
+    nibMarker.addEventListener("markerFound", () => {
+      document.querySelector("#line1").emit("reveal");
+      document.querySelector("#line2").emit("reveal");
+    });
+
+    const backMarker = document.querySelector("#backMarker");
+    backMarker.addEventListener("markerFound", () => {
+      document.querySelector("#backText").emit("backReveal");
+    });
+  </script>
 
   </body>
 </html>
